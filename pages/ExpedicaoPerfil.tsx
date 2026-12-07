@@ -79,7 +79,10 @@ const ExpedicaoPerfil: React.FC<ExpedicaoPerfilProps> = ({ data, isLoading, init
     const y = new Set<string>();
     data.forEach(m => {
       const date = m.dataFaturamento || m.dataEmbarque || m.dataSolicitacao || m.dataEntrega || m.dataLiberacao;
-      if (date && date >= CUTOFF_DATE) y.add(date.getFullYear().toString());
+      if (date && date >= CUTOFF_DATE) {
+        const yNum = date.getFullYear();
+        if (yNum >= 2020 && yNum <= 2030) y.add(yNum.toString());
+      }
     });
     return ['Todos', ...Array.from(y).sort().reverse()];
   }, [data, CUTOFF_DATE]);

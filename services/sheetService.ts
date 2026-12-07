@@ -80,25 +80,51 @@ const parseCSVLine = (text: string, delimiter: string): string[] => {
 const parseDate = (value: string): Date | null => {
   if (!value || value.trim() === '') return null;
   const trimmedValue = value.trim();
+
   if (!isNaN(Number(trimmedValue)) && !trimmedValue.includes('/') && !trimmedValue.includes('-')) {
     const serial = Number(trimmedValue);
-    if (serial > 30000) return new Date(Math.round((serial - 25569) * 86400 * 1000));
+    if (serial >= 40000 && serial <= 55000) {
+      return new Date(Math.round((serial - 25569) * 86400 * 1000));
+    }
+    return null;
   }
-  const dateTimeParts = trimmedValue.split(' ');
-  const datePart = dateTimeParts[0];
-  const timePart = dateTimeParts.length > 1 ? dateTimeParts[1] : '00:00:00';
+
+  let dateTimeParts = trimmedValue.split(/\s+/);
+  let datePart = dateTimeParts[0];
+  let timePart = dateTimeParts.length > 1 ? dateTimeParts[1] : '00:00:00';
+
+  const concatMatch = datePart.match(/^(\d{1,2}[\/\-]\d{1,2}[\/\-])(\d{4})(\d{2}:\d{2}(?::\d{2})?)$/);
+  if (concatMatch) {
+    datePart = concatMatch[1] + concatMatch[2];
+    timePart = concatMatch[3];
+  }
+
   const separator = datePart.includes('/') ? '/' : '-';
   const parts = datePart.split(separator);
   let d, m, y;
   if (parts.length === 3) {
-    if (parts[0].length === 4) { y = parseInt(parts[0]); m = parseInt(parts[1]); d = parseInt(parts[2]); }
-    else { d = parseInt(parts[0]); m = parseInt(parts[1]); y = parseInt(parts[2]); }
-    if (y < 100) y += 2000;
-    const [hh, min, ss] = timePart.split(':').map(x => parseInt(x) || 0);
-    if (!isNaN(d) && !isNaN(m) && !isNaN(y)) {
-      const date = new Date(y, m - 1, d, hh, min, ss || 0);
-      return isNaN(date.getTime()) ? null : date;
+    if (parts[0].length === 4) {
+      y = parseInt(parts[0]); m = parseInt(parts[1]); d = parseInt(parts[2]);
+    } else {
+      d = parseInt(parts[0]); m = parseInt(parts[1]); y = parseInt(parts[2]);
     }
+
+    if (isNaN(d) || isNaN(m) || isNaN(y)) return null;
+
+    if (y < 100) {
+      y += 2000;
+    } else if (y === 202) {
+      y = 2026;
+    } else if (y > 20000 && y < 30000) {
+      const strY = y.toString();
+      y = parseInt(strY.slice(0, 2) + strY.slice(-2)) || 2026;
+    }
+
+    if (y < 2020 || y > 2030) return null;
+
+    const [hh, min, ss] = timePart.split(':').map(x => parseInt(x) || 0);
+    const date = new Date(y, m - 1, d, hh, min, ss || 0);
+    return isNaN(date.getTime()) ? null : date;
   }
   return null;
 };

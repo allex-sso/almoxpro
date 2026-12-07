@@ -48,7 +48,10 @@ const PreventivePage: React.FC<PreventivePageProps> = ({ data, osData = [], isLo
     data.forEach(p => {
       if (p.setor) setores.add(p.setor);
       const yearDate = p.dataExecucao || p.dataPrevista;
-      if (yearDate) years.add(yearDate.getFullYear().toString());
+      if (yearDate) {
+        const yNum = yearDate.getFullYear();
+        if (yNum >= 2020 && yNum <= 2030) years.add(yNum.toString());
+      }
     });
     return {
       setores: ['Todos', ...Array.from(setores).sort()],

@@ -70,7 +70,12 @@ const WarehousePerformance: React.FC<WarehousePerformanceProps> = ({ data, movem
 
   const years = useMemo(() => {
     const y = new Set<string>();
-    movements.forEach(m => y.add(m.data.getFullYear().toString()));
+    movements.forEach(m => {
+      const yearNum = m.data ? m.data.getFullYear() : null;
+      if (yearNum && yearNum >= 2020 && yearNum <= 2030) {
+        y.add(yearNum.toString());
+      }
+    });
     return ['Todos', ...Array.from(y).sort().reverse()];
   }, [movements]);
 

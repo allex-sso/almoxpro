@@ -33,7 +33,12 @@ const CentralDashboard: React.FC<CentralDashboardProps> = ({ data, isLoading }) 
 
   const years = useMemo(() => {
     const y = new Set<string>();
-    data.forEach(m => y.add(m.data.getFullYear().toString()));
+    data.forEach(m => {
+      const yearNum = m.data ? m.data.getFullYear() : null;
+      if (yearNum && yearNum >= 2020 && yearNum <= 2030) {
+        y.add(yearNum.toString());
+      }
+    });
     return ['Todos', ...Array.from(y).sort().reverse()];
   }, [data]);
 
