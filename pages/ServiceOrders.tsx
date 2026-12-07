@@ -1662,74 +1662,74 @@ const ServiceOrdersPage: React.FC<ServiceOrdersProps> = ({ osData: data, invento
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-12">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 no-print">
-        <div className="flex items-center gap-3">
-          <div className="p-2 bg-primary rounded-xl shadow-lg">
-            <ClipboardList className="w-6 h-6 text-white" />
+      <div className="flex flex-wrap xl:flex-nowrap justify-between items-center gap-2.5 no-print">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div className="p-2 bg-primary rounded-xl shadow-lg shrink-0">
+            <ClipboardList className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-800 dark:text-white uppercase tracking-tighter">PCM - Gestão de Ativos</h1>
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Relatórios Industriais Alumasa</p>
+            <h1 className="text-lg 2xl:text-xl font-bold text-slate-800 dark:text-white uppercase tracking-tight whitespace-nowrap">PCM - Gestão de Ativos</h1>
+            <p className="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest whitespace-nowrap">Relatórios Industriais Alumasa</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* BARRA DE FILTROS PADRONIZADA (IGUAL PREVENTIVAS) */}
-          <div className="bg-[#1e293b] p-2 rounded-xl flex items-center gap-3 border border-slate-800 shadow-xl no-print">
-            <div className="flex items-center gap-2 px-2 border-r border-slate-700">
-                <Filter className="w-3.5 h-3.5 text-blue-500" />
-                <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Filtros:</span>
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-2">
+          {/* BARRA DE FILTROS PADRONIZADA */}
+          <div className="bg-[#1e293b] px-2 py-1.5 rounded-xl flex items-center gap-2 border border-slate-800 shadow-xl no-print shrink-0">
+            <div className="flex items-center gap-1 pr-1.5 border-r border-slate-700">
+              <Filter className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+              <span className="hidden 2xl:inline text-[9px] font-black text-slate-400 uppercase tracking-widest">Filtros:</span>
             </div>
 
-            <div className="flex items-center gap-2">
-               <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mr-1">SETOR:</span>
-               <div className="relative flex items-center bg-slate-900/50 rounded-lg px-2 py-1.5 border border-slate-700 min-w-[110px]">
-                  <Building className="w-3 h-3 text-slate-400 mr-2" />
-                  <select 
-                    value={selectedSector} 
-                    onChange={(e) => setSelectedSector(e.target.value)} 
-                    className="bg-transparent text-xs font-black text-slate-200 outline-none cursor-pointer appearance-none pr-6 w-full"
-                  >
-                    {availableSectors.map(s => <option key={s} value={s} className="bg-slate-900">{s}</option>)}
-                  </select>
-                  <ChevronDown className="absolute right-1 w-3 h-3 text-slate-400 pointer-events-none" />
-               </div>
+            <div className="flex items-center gap-1">
+              <span className="text-[9px] font-black text-slate-500 uppercase tracking-wider">Setor:</span>
+              <div className="relative flex items-center bg-slate-900/50 rounded-lg px-1.5 py-1 border border-slate-700 w-[86px] 2xl:w-[115px]">
+                <Building className="w-3 h-3 text-slate-400 mr-1 shrink-0" />
+                <select 
+                  value={selectedSector} 
+                  onChange={(e) => setSelectedSector(e.target.value)} 
+                  className="bg-transparent text-xs font-black text-slate-200 outline-none cursor-pointer appearance-none pr-4 w-full truncate"
+                >
+                  {availableSectors.map(s => <option key={s} value={s} className="bg-slate-900">{s}</option>)}
+                </select>
+                <ChevronDown className="absolute right-1 w-3 h-3 text-slate-400 pointer-events-none" />
+              </div>
             </div>
 
-            <div className="flex items-center gap-2 border-l border-slate-700 pl-3">
-               <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mr-1">ANO:</span>
-               <div className="relative flex items-center bg-slate-900/50 rounded-lg px-2 py-1.5 border border-slate-700 min-w-[90px]">
-                  <Calendar className="w-3 h-3 text-slate-400 mr-2" />
-                  <select 
-                    value={selectedYear} 
-                    onChange={(e) => setSelectedYear(e.target.value)} 
-                    className="bg-transparent text-xs font-black text-slate-200 outline-none cursor-pointer appearance-none pr-6 w-full"
-                  >
-                    {availableYears.map(y => <option key={y} value={y} className="bg-slate-900">{y}</option>)}
-                  </select>
-                  <ChevronDown className="absolute right-1 w-3 h-3 text-slate-400 pointer-events-none" />
-               </div>
+            <div className="flex items-center gap-1 border-l border-slate-700 pl-2">
+              <span className="text-[9px] font-black text-slate-500 uppercase tracking-wider">Ano:</span>
+              <div className="relative flex items-center bg-slate-900/50 rounded-lg px-1.5 py-1 border border-slate-700 w-[70px] 2xl:w-[82px]">
+                <Calendar className="w-3 h-3 text-slate-400 mr-1 shrink-0" />
+                <select 
+                  value={selectedYear} 
+                  onChange={(e) => setSelectedYear(e.target.value)} 
+                  className="bg-transparent text-xs font-black text-slate-200 outline-none cursor-pointer appearance-none pr-4 w-full"
+                >
+                  {availableYears.map(y => <option key={y} value={y} className="bg-slate-900">{y}</option>)}
+                </select>
+                <ChevronDown className="absolute right-1 w-3 h-3 text-slate-400 pointer-events-none" />
+              </div>
             </div>
 
-            <div className="flex items-center gap-2 border-l border-slate-700 pl-3">
-               <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest mr-1">MÊS:</span>
-               <div className="relative flex items-center bg-slate-900/50 rounded-lg px-2 py-1.5 border border-slate-700 min-w-[110px]">
-                  <CalendarDays className="w-3 h-3 text-slate-400 mr-2" />
-                  <select 
-                    value={selectedMonth} 
-                    onChange={(e) => setSelectedMonth(e.target.value)} 
-                    className="bg-transparent text-xs font-black text-slate-200 outline-none cursor-pointer appearance-none pr-6 w-full"
-                  >
-                    <option value="Todos" className="bg-slate-900">Todos</option>
-                    {monthsList.map(m => <option key={m} value={m} className="bg-slate-900">{m}</option>)}
-                  </select>
-                  <ChevronDown className="absolute right-1 w-3 h-3 text-slate-400 pointer-events-none" />
-               </div>
+            <div className="flex items-center gap-1 border-l border-slate-700 pl-2">
+              <span className="text-[9px] font-black text-slate-500 uppercase tracking-wider">Mês:</span>
+              <div className="relative flex items-center bg-slate-900/50 rounded-lg px-1.5 py-1 border border-slate-700 w-[84px] 2xl:w-[98px]">
+                <CalendarDays className="w-3 h-3 text-slate-400 mr-1 shrink-0" />
+                <select 
+                  value={selectedMonth} 
+                  onChange={(e) => setSelectedMonth(e.target.value)} 
+                  className="bg-transparent text-xs font-black text-slate-200 outline-none cursor-pointer appearance-none pr-4 w-full truncate"
+                >
+                  <option value="Todos" className="bg-slate-900">Todos</option>
+                  {monthsList.map(m => <option key={m} value={m} className="bg-slate-900">{m}</option>)}
+                </select>
+                <ChevronDown className="absolute right-1 w-3 h-3 text-slate-400 pointer-events-none" />
+              </div>
             </div>
           </div>
 
-          <button onClick={() => setShowPrintPreview(true)} className="bg-white dark:bg-dark-card border border-gray-700 p-2.5 rounded-xl flex items-center gap-2 font-bold transition-all hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 shadow-sm whitespace-nowrap shrink-0">
-            <Printer className="w-4 h-4 text-rose-500" /> Relatório
+          <button onClick={() => setShowPrintPreview(true)} className="bg-white dark:bg-dark-card border border-gray-700 px-2.5 py-2 rounded-xl flex items-center gap-1.5 text-[11px] font-bold transition-all hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 shadow-sm whitespace-nowrap shrink-0">
+            <Printer className="w-3.5 h-3.5 text-rose-500" /> Relatório
           </button>
 
           <button
@@ -1739,20 +1739,20 @@ const ServiceOrdersPage: React.FC<ServiceOrdersProps> = ({ osData: data, invento
               }
               setShowCausesReportModal(true);
             }}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-500 px-3.5 py-2.5 rounded-xl flex items-center gap-2 font-bold text-xs uppercase tracking-wider transition-all active:scale-95 shadow-md whitespace-nowrap shrink-0"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-500 px-2.5 py-2 rounded-xl flex items-center gap-1.5 font-bold text-[11px] uppercase tracking-wider transition-all active:scale-95 shadow-md whitespace-nowrap shrink-0"
             title="Gerar guia de diagnóstico com possíveis causas e histórico de soluções por motivo"
           >
-            <Stethoscope className="w-4 h-4" /> Possíveis Causas
+            <Stethoscope className="w-3.5 h-3.5" /> Possíveis Causas
           </button>
 
           {/* BOTÃO + SELETOR DE PDCA (TODOS OU INDIVIDUAL) */}
-          <div className="flex items-center gap-1.5 bg-blue-600 p-1 rounded-xl shadow-md no-print border border-blue-500">
+          <div className="flex items-center gap-1 bg-blue-600 p-1 rounded-xl shadow-md no-print border border-blue-500 shrink-0">
             <button 
               onClick={handlePrintAllPDCAs} 
-              className="hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5 font-black text-xs uppercase tracking-wider transition-all active:scale-95"
+              className="hover:bg-blue-700 text-white px-2 py-1.5 rounded-lg flex items-center gap-1 font-black text-[11px] uppercase tracking-wider transition-all active:scale-95 whitespace-nowrap shrink-0"
               title="Gerar PDCA dos Top 5 Equipamentos"
             >
-              <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" /> PDCA (Todos Top 5)
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" /> PDCA Top 5
             </button>
             <div className="h-4 w-px bg-blue-400/50 my-auto" />
             <div className="relative flex items-center pr-1">
@@ -1770,14 +1770,14 @@ const ServiceOrdersPage: React.FC<ServiceOrdersProps> = ({ osData: data, invento
                   }
                   e.target.value = '';
                 }}
-                className="bg-transparent text-xs font-black text-white uppercase tracking-wider outline-none cursor-pointer pr-5 py-1.5 pl-2 appearance-none hover:text-amber-200 transition-colors"
+                className="bg-transparent text-[11px] font-black text-white uppercase tracking-wider outline-none cursor-pointer pr-4 py-1.5 pl-1 appearance-none hover:text-amber-200 transition-colors max-w-[108px]"
                 defaultValue=""
               >
-                <option value="" disabled className="bg-slate-900 text-slate-300">PDCA Individual...</option>
-                <option value="ALL" className="bg-slate-900 text-amber-300 font-extrabold">📄 Todos os Top 5 Equipamentos</option>
+                <option value="" disabled className="bg-slate-900 text-slate-300">Individual...</option>
+                <option value="ALL" className="bg-slate-900 text-amber-300 font-extrabold">Todos os Top 5 Equipamentos</option>
                 {allAvailableEquipments.map(eq => (
                   <option key={eq.name} value={eq.name} className="bg-slate-900 text-white font-semibold">
-                    🔧 {eq.name}
+                    {eq.name}
                   </option>
                 ))}
               </select>
@@ -3393,21 +3393,21 @@ const ServiceOrdersPage: React.FC<ServiceOrdersProps> = ({ osData: data, invento
       {showCausesReportModal && (
         <div className="fixed inset-0 z-[210] bg-slate-100 dark:bg-slate-950 overflow-auto flex flex-col print-mode-wrapper print:static print:block print:h-auto print:overflow-visible print:bg-white">
           {/* Barra de Controles (oculta na impressão) */}
-          <div className="sticky top-0 bg-slate-900 text-white px-4 md:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 shadow-lg z-50 no-print preview-header">
-            <div className="flex items-center gap-3">
+          <div className="sticky top-0 bg-slate-900 text-white px-4 md:px-6 py-3 flex flex-wrap xl:flex-nowrap items-center justify-between gap-3 border-b border-slate-800 shadow-lg z-50 no-print preview-header">
+            <div className="flex items-center gap-2.5 shrink-0">
               <Stethoscope className="w-5 h-5 text-emerald-400 shrink-0" />
               <div>
-                <h2 className="text-sm font-bold tracking-tight text-white">Guia de Diagnóstico — Possíveis Causas por Motivo</h2>
-                <p className="text-xs text-slate-400">
+                <h2 className="text-sm font-bold tracking-tight text-white whitespace-nowrap">Possíveis Causas por Motivo</h2>
+                <p className="text-[11px] text-slate-400 whitespace-nowrap">
                   Setor: {selectedSector} · Ano: {selectedYear} · Mês: {selectedMonth}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap xl:flex-nowrap items-center gap-2">
               {/* Seletor de Equipamento (Todos ou Específico) */}
-              <div className="relative flex items-center bg-slate-800 rounded-lg border border-slate-700 px-2.5 py-1.5 min-w-[210px]">
-                <Wrench className="w-3.5 h-3.5 text-emerald-400 mr-2 shrink-0" />
+              <div className="relative flex items-center bg-slate-800 rounded-lg border border-slate-700 px-2.5 py-1.5 w-[200px] shrink-0">
+                <Wrench className="w-3.5 h-3.5 text-emerald-400 mr-1.5 shrink-0" />
                 <select
                   value={causesEquipmentFilter}
                   onChange={(e) => {
@@ -3415,7 +3415,7 @@ const ServiceOrdersPage: React.FC<ServiceOrdersProps> = ({ osData: data, invento
                     setCausesReasonFilter('Todos');
                   }}
                   aria-label="Selecionar equipamento para o relatório de possíveis causas"
-                  className="bg-transparent text-xs font-semibold text-white outline-none cursor-pointer appearance-none pr-6 w-full"
+                  className="bg-transparent text-xs font-semibold text-white outline-none cursor-pointer appearance-none pr-5 w-full truncate"
                 >
                   <option value="Todos" className="bg-slate-900">
                     Todos os Equipamentos ({allFilteredEquipmentsList.length})
@@ -3430,7 +3430,7 @@ const ServiceOrdersPage: React.FC<ServiceOrdersProps> = ({ osData: data, invento
               </div>
 
               {/* Select + Busca de Motivo (Agrupado) */}
-              <div ref={reasonDropdownRef} className="relative min-w-[260px] sm:min-w-[300px]">
+              <div ref={reasonDropdownRef} className="relative w-[240px] sm:w-[270px] shrink-0">
                 <div className="flex items-center bg-slate-800 rounded-lg border border-slate-700 px-2.5 py-1.5 focus-within:border-emerald-500 transition-colors">
                   <Search className="w-3.5 h-3.5 text-slate-400 mr-2 shrink-0" />
                   <input
